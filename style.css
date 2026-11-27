@@ -1,261 +1,375 @@
-/* --- CONFIGURACIÓN BASE (MODO DARK SCI-FI) --- */
 :root {
-    --fondo: #0b0d10;          /* Gris muy oscuro, menos brillante que el negro puro */
-    --tarjeta: #121212;        /* Gris muy oscuro para las cartas */
-    --tarjeta-hover: #1a1a1a;
-    --texto: #e0e0e0;          /* Blanco suave */
-    --texto-secundario: #888;
-    --acento-violeta: #8A2BE2; /* Cerenkov */
-    --acento-verde: #5E7D58;   /* Nopal */
-    --azul-electrico: #0b5cff; /* Tu azul original, pero para detalles */
-    --borde: #333;
-    --fuente: 'Courier New', Courier, monospace; /* Estilo código/guion */
+    --bg: #0b0d12;
+    --surface: #13161f;
+    --surface-hover: #1a1e2b;
+    --border: #262b3b;
+    --text: #eceef4;
+    --text-muted: #98a0b3;
+    --accent: #a864ff;
+    --accent-soft: rgba(168, 100, 255, 0.14);
+    --green: #6fbf8b;
+    --green-soft: rgba(111, 191, 139, 0.14);
+    --coffee: #ffdd00;
+    --coffee-text: #111111;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
 }
 
-/* --- TEMA CLARO (PASTEL SOBRE BEIGE) --- */
 .theme-light {
-    --fondo: #f6efd9; /* beige claro */
-    --tarjeta: #fffef8; /* tarjeta ligeramente crema */
-    --tarjeta-hover: #fff6e6;
-    --texto: #111111;
-    --texto-secundario: #454545;
-    --acento-violeta: #bfa0ff; /* pastel púrpura */
-    --acento-verde: #7fc8b6;  /* pastel verde/teal */
-    --azul-electrico: #7fc8b6;
-    --borde: #e6dcc8;
-    --fuente: 'Courier New', Courier, monospace;
-    --glow: rgba(127,200,182,0.22);
+    --bg: #f6f1e3;
+    --surface: #fffdf7;
+    --surface-hover: #f9f2e1;
+    --border: #e2d8c3;
+    --text: #18181b;
+    --text-muted: #57534e;
+    --accent: #7c3aed;
+    --accent-soft: rgba(124, 58, 237, 0.1);
+    --green: #2f855a;
+    --green-soft: rgba(47, 133, 90, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    font-family: var(--fuente);
     margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
     line-height: 1.6;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
-/* --- HEADER --- */
-header { 
-    background: linear-gradient(180deg, rgba(11, 92, 255, 0.1) 0%, rgba(5, 5, 5, 0) 100%);
-    border-bottom: 1px solid var(--borde);
-    color: var(--texto); 
-    padding: 30px 24px; 
-    text-align: center;
+.container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-header h1 { 
-    margin: 0; 
-    font-size: 1.8rem; 
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-shadow: 0 0 10px rgba(138, 43, 226, 0.5); /* Brillo sutil */
+/* Header */
+.site-header {
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at top left, var(--accent-soft), transparent 55%);
+    padding: 28px 0;
 }
 
-/* Light-theme glow for headings and key text */
-.theme-light header h1,
-.theme-light .category-card summary,
-.theme-light .project summary,
-.theme-light .file-item summary,
-.theme-light .placeholder-note {
-    text-shadow: 0 0 10px var(--glow);
-    color: var(--texto);
-}
-
-.theme-light a { text-shadow: 0 0 6px rgba(191,160,255,0.18); }
-
-/* Header layout when showing controls */
-header .header-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
-header .header-row > div:first-child{ text-align:left }
-header .theme-controls{ display:flex; gap:8px; align-items:center }
-header .theme-controls button{ background: transparent; border: 1px solid rgba(255,255,255,0.06); color: var(--texto); padding:8px 10px; border-radius:6px; cursor:pointer }
-/* Adjust appearance for light theme button */
-.theme-light header .theme-controls button{ border-color: rgba(0,0,0,0.06); color: var(--texto) }
-
-.server-banner { 
-    margin-top: 12px; 
-    color: var(--acento-verde); 
-    background: rgba(94, 125, 88, 0.1); 
-    border: 1px solid var(--acento-verde);
-    padding: 4px 12px; 
-    border-radius: 4px; 
-    display: inline-block; 
-    font-size: 0.8rem;
-    text-transform: uppercase;
-}
-
-/* --- ESTRUCTURA PRINCIPAL --- */
-main { 
-    max-width: 1000px; 
-    margin: 40px auto; 
-    padding: 0 16px; 
-}
-
-/* --- TARJETAS (CARDS) --- */
-.cards-grid-inner { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Responsive mejorado */
-    gap: 20px; 
-}
-
-.card { 
-    background: var(--tarjeta); /* Tarjeta más neutra y menos brillante */
-    padding: 0; /* Quitamos padding general para que el details llene todo */
-    border: 1px solid var(--borde);
-    border-radius: 8px; 
-    box-shadow: none; 
-    margin-bottom: 16px; 
-    transition: 0.3s ease;
-}
-
-.card:hover {
-    border-color: var(--acento-violeta);
-    box-shadow: 0 0 15px rgba(138, 43, 226, 0.15);
-}
-
-/* --- CATEGORÍAS (DETAILS / SUMMARY) --- */
-.category-card details { 
-    padding: 20px; 
-}
-
-.category-card summary { 
-    font-weight: bold; 
-    font-size: 1.1rem; 
-    cursor: pointer; 
-    color: var(--acento-violeta);
-    list-style: none; /* Ocultamos el triángulo default feo */
+.header-inner {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-/* Flechita personalizada */
-.category-card summary::after {
-    content: '+'; 
-    font-weight: bold;
-    color: var(--texto-secundario);
-}
-.category-card details[open] summary::after {
-    content: '-';
+.brand h1 {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    letter-spacing: 2px;
 }
 
-/* --- PROYECTOS INTERNOS --- */
-.project { 
-    border-left: 1px solid var(--borde);
-    margin-top: 15px;
-    padding-left: 15px;
+.subtitle {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
 }
 
-.project summary { 
-    font-weight: 500; 
-    color: var(--texto);
-    font-size: 1rem;
-}
-.project summary:hover {
-    color: var(--acento-verde);
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
-.project .project-files { 
-    padding: 10px 0; 
-}
-
-/* --- ARCHIVOS INDIVIDUALES --- */
-.file-item { 
-    margin-bottom: 10px; 
-    border-bottom: 1px solid rgba(255,255,255,0.05);
-    padding-bottom: 10px;
-}
-
-.file-item summary { 
-    cursor: pointer; 
-    color: #ccc;
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 8px;
     font-size: 0.9rem;
-}
-.file-item summary:hover {
-    color: white;
-}
-
-/* CAJA DE DETALLES DEL ARCHIVO */
-.file-meta { 
-    padding: 10px 15px; 
-    background: rgba(0,0,0,0.3); /* Fondo negro translúcido */
-    border-radius: 4px; 
-    margin-top: 8px; 
-    border-left: 2px solid var(--acento-verde);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    font-family: var(--font-sans);
 }
 
-/* Note for placeholders (Guion, Sinópsis, Logline) */
-.placeholder-note{
-    background: rgba(255,255,255,0.02);
-    padding: 10px;
-    border-radius: 4px;
-    color: var(--texto);
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+}
+
+.btn-coffee {
+    background: var(--coffee);
+    color: var(--coffee-text);
+}
+
+.btn-icon {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    padding: 9px 12px;
+}
+
+/* Featured Card */
+.featured-card {
+    margin-top: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.featured-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.featured-card h2 {
+    margin: 0 0 10px;
+    font-size: 1.55rem;
+}
+
+.featured-card p {
+    margin: 0 0 16px;
+    color: var(--text-muted);
+    max-width: 72ch;
+}
+
+.feature-pills {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feature-pills li {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--text);
+}
+
+.feature-pills li.pill-soon {
+    border-style: dashed;
+    color: var(--accent);
+}
+
+.action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.micro-note {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.micro-note a, .contact-note a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 34px 0 20px;
+}
+
+.tab {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    transition: all 0.15s ease;
+}
+
+.tab:hover {
+    color: var(--text);
+    border-color: var(--accent);
+}
+
+.tab.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+}
+
+/* Grid & Cards */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+.card-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 0.8px;
+}
+
+.project-card h3 {
+    margin: 0;
+    font-size: 1.18rem;
+}
+
+.logline {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
     font-style: italic;
 }
 
-.meta-size { 
-    color: var(--texto-secundario); 
-    margin-top: 6px; 
-    font-size: 0.8rem; 
-    font-family: sans-serif; /* Para que los números se lean bien */
+.files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
 }
 
-/* --- LINKS Y BOTONES --- */
-a { 
-    color: var(--acento-violeta); 
-    text-decoration: none; 
-    border-bottom: 1px dashed var(--acento-violeta);
-    transition: 0.2s;
+.file-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.86rem;
+    transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-a:hover { 
-    text-decoration: none; 
-    background: var(--acento-violeta);
-    color: black;
+.file-link:hover {
+    border-color: var(--green);
+    background: var(--surface-hover);
 }
 
-.hint { color: var(--texto-secundario); font-style: italic; }
+.file-size {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
 
-/* --- FOOTER --- */
-footer { 
-    max-width: 900px; 
-    margin: 50px auto; 
-    padding: 0 16px; 
-    color: var(--texto-secundario); 
-    text-align: center;
+.contact-note {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.empty-badge {
+    font-family: var(--font-mono);
     font-size: 0.8rem;
-    border-top: 1px solid var(--borde);
-    padding-top: 20px;
+    color: var(--text-muted);
+    padding: 8px 12px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
 }
 
-/* --- SELECCIÓN Y FOCO: evitar 'brillo blanco' al hacer click en resúmenes --- */
-/* Selección temática (evita selección blanca por defecto) */
-::selection { background: rgba(138,43,226,0.18); color: var(--texto); }
-.theme-light ::selection { background: rgba(191,160,255,0.20); color: var(--texto); }
-
-/* Evitar que los summary se marquen en blanco al hacer click; prevenir selección accidental */
-summary,
-.category-card summary,
-.project summary,
-.file-item summary {
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    outline: none;
+/* Footer */
+.site-footer {
+    margin-top: 56px;
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
 }
 
-/* Foco claro y sutil en summary (en lugar del brillo blanco) */
-summary:focus,
-summary:active {
-    outline: none;
-    background: transparent;
-    color: var(--acento-violeta);
-    box-shadow: 0 0 0 3px rgba(138,43,226,0.06);
-    border-radius: 6px;
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
-/* Quitar el marcador por defecto en WebKit y ofrecer control visual consistente */
-summary::-webkit-details-marker { display: none; }
+.footer-links {
+    display: flex;
+    gap: 16px;
+}
 
-/* Evitar highlight táctil brillante en móviles */
-* { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--accent);
+}
