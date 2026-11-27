@@ -1,5 +1,18 @@
 const PROJECTS = [
     {
+        id: 'kotoba-cat',
+        category: 'apps',
+        categoryLabel: 'App · Fase de pruebas',
+        title: 'Kotoba CAT',
+        matchFolder: 'kotoba',
+        logline: 'Herramienta de traducción asistida por computadora (CAT) open-source para traducir manga, cómics y libros. Actualmente en fase de pruebas.',
+        links: [
+            { label: 'Unirse a pruebas / Descargar', url: 'REEMPLAZAR_LINK_KOTOBA_PRUEBAS', primary: true },
+            { label: 'Repositorio en GitHub', url: 'REEMPLAZAR_LINK_KOTOBA_GITHUB', primary: false }
+        ],
+        contact: '¿Encontraste un bug o tienes sugerencias? Escribe a <a href="mailto:miiina1527dev@gmail.com?subject=Kotoba%20CAT">miiina1527dev@gmail.com</a>.'
+    },
+    {
         id: 'salva-al-mundo',
         category: 'carpetas',
         categoryLabel: 'Carpeta de producción',
@@ -99,7 +112,6 @@ function renderProjects(files) {
         grid.appendChild(card);
     });
 
-    // Cualquier archivo nuevo en uploads/ que no pertenezca a los proyectos fijos
     const extraFiles = files.filter(f => !assignedUrls.has(f.url));
     if (extraFiles.length > 0) {
         const extraCard = createProjectCard({
@@ -118,6 +130,16 @@ function createProjectCard(proj, files) {
     card.className = 'project-card';
     card.dataset.category = proj.category;
 
+    const linksHtml = Array.isArray(proj.links) && proj.links.length > 0
+        ? `<div class="action-row" style="margin-bottom:0;">
+            ${proj.links.map(l => `
+                <a class="btn ${l.primary ? 'btn-secondary' : 'btn-ghost'}" href="${l.url}" target="_blank" rel="noopener">
+                    ${escapeHtml(l.label)}
+                </a>
+            `).join('')}
+           </div>`
+        : '';
+
     const filesHtml = files.length > 0
         ? `<div class="files-list">
             ${files.map(f => `
@@ -127,12 +149,13 @@ function createProjectCard(proj, files) {
                 </a>
             `).join('')}
            </div>`
-        : `<div class="empty-badge">Archivos públicos próximamente</div>`;
+        : (linksHtml ? '' : `<div class="empty-badge">Archivos públicos próximamente</div>`);
 
     card.innerHTML = `
         <span class="card-tag">${escapeHtml(proj.categoryLabel)}</span>
         <h3>${escapeHtml(proj.title)}</h3>
         ${proj.logline ? `<p class="logline">${escapeHtml(proj.logline)}</p>` : ''}
+        ${linksHtml}
         ${filesHtml}
         ${proj.contact ? `<div class="contact-note">${proj.contact}</div>` : ''}
     `;
