@@ -1,29 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Miiina1527 — Apps, Producción & Mods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <div class="header-row">
-            <div>
-                <h1>Miiina1527</h1>
-                <p>Explora mis carpetas de producción, apps, mods y otros recursos disponibles para descarga.</p>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <h1>MIIINA1527</h1>
+                <p class="subtitle">Desarrollo de apps para TTRPGs, carpetas de producción audiovisual y mods de Minecraft.</p>
             </div>
-            <div class="theme-controls">
-                <button id="themeToggle" aria-label="Cambiar tema">🌙 / ☀️</button>
+            <div class="header-actions">
+                <a href="https://github.com/Miiina1527" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+                <!-- Reemplaza el href con tu enlace real de Buy Me a Coffee -->
+                <a href="https://buymeacoffee.com/TU_USUARIO" target="_blank" rel="noopener" class="btn btn-coffee">☕ Buy me a coffee</a>
+                <button id="themeToggle" class="btn btn-icon" aria-label="Cambiar tema">🌙</button>
             </div>
         </div>
     </header>
 
-    <main>
-        <section id="gallery" class="cards-grid">
-            <p class="hint">Cargando galería pública...</p>
+    <main class="container">
+        <!-- Proyecto Destacado: XP & Initiative Tracker -->
+        <section class="featured-card">
+            <div class="featured-badge">APP DESTACADA · EN DESARROLLO</div>
+            <div class="featured-grid">
+                <div class="featured-info">
+                    <h2>XP &amp; Initiative Tracker</h2>
+                    <p>
+                        App creada para manejar el combate de diversos TTRPGs como Dungeons &amp; Dragons,
+                        Pathfinder (1e y 2e) y Daggerheart, con cálculo automático de experiencia, bestiario y pantalla de GM.
+                    </p>
+                    <ul class="feature-pills">
+                        <li>6 idiomas (ES, EN, FR, DE, JA, IT)</li>
+                        <li>Hasta 4 campañas</li>
+                        <li>Cálculo automático de XP</li>
+                        <li>Base de datos de monstruos</li>
+                        <li>Pantalla de DM</li>
+                        <li class="pill-soon">Hojas de personaje (Próximamente)</li>
+                    </ul>
+                    <div class="action-row">
+                        <a href="https://xpinitracker.netlify.app/" target="_blank" rel="noopener" class="btn btn-primary">Abrir Web App ↗</a>
+                        <a href="https://forms.gle/c8Sh5GwTK9uhS11N8" target="_blank" rel="noopener" class="btn btn-secondary">Prueba Alpha (Android)</a>
+                        <a href="https://forms.gle/6XeXp8Wq1QeYeXKp8" target="_blank" rel="noopener" class="btn btn-ghost">Enviar Feedback</a>
+                    </div>
+                    <p class="micro-note">
+                        ¿Prefieres correo para la alpha de Android? Escribe a
+                        <a href="mailto:miiina1527dev@gmail.com?subject=prueba%20alpha">miiina1527dev@gmail.com</a>
+                        con el asunto <code>prueba alpha</code>. (iOS aún no disponible).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros de secciones -->
+        <nav class="tabs" aria-label="Categorías">
+            <button class="tab active" data-filter="all">Todo</button>
+            <button class="tab" data-filter="carpetas">Carpetas de producción</button>
+            <button class="tab" data-filter="mods">Mods (Minecraft)</button>
+            <button class="tab" data-filter="otros">Otros recursos</button>
+        </nav>
+
+        <!-- Contenido dinámico cargado desde files.json -->
+        <section id="portfolio-grid" class="portfolio-grid">
+            <p class="hint">Cargando proyectos...</p>
         </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© <span id="year"></span> Miiina1527</p>
+            <div class="footer-links">
+                <a href="https://github.com/Miiina1527" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://xpinitracker.netlify.app/" target="_blank" rel="noopener">XP Tracker</a>
+                <a href="https://buymeacoffee.com/TU_USUARIO" target="_blank" rel="noopener">Buy me a coffee</a>
+            </div>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
