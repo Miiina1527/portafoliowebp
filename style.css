@@ -137,6 +137,43 @@ body {
     padding: 9px 12px;
 }
 
+.btn-sm {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+}
+
+.btn-disabled {
+    background: var(--bg);
+    color: var(--text-muted);
+    border-color: var(--border);
+    border-style: dashed;
+    opacity: 0.65;
+    cursor: not-allowed;
+    user-select: none;
+}
+
+.btn-disabled:hover {
+    transform: none;
+}
+
+.downloads-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.downloads-label {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.featured-card.hidden {
+    display: none;
+}
+
 /* Featured Card */
 .featured-card {
     margin-top: 32px;

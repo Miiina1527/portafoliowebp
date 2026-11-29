@@ -1,14 +1,40 @@
 const PROJECTS = [
     {
+        id: 'xp-tracker',
+        category: 'apps',
+        categoryLabel: 'App · Beta',
+        title: 'XP & Initiative Tracker',
+        matchFolder: 'xp-tracker',
+        logline: 'Gestor de combate para TTRPGs (D&D, Pathfinder 1e/2e, Daggerheart) con cálculo automático de XP, bestiario, pantalla de GM y soporte en 6 idiomas.',
+        links: [
+            { label: 'Webapp (Netlify) ↗', url: 'REEMPLAZAR_LINK_NETLIFY_XP', variant: 'primary' },
+            { label: 'Unirse a Beta (Android)', url: 'REEMPLAZAR_LINK_BETA_XP', variant: 'secondary' },
+            { label: 'Google Play (Pronto)', url: '#', disabled: true }
+        ],
+        installers: [
+            { label: '🪟 Windows', url: 'REEMPLAZAR_LINK_WIN_XP' },
+            { label: '🍎 macOS', url: 'REEMPLAZAR_LINK_MAC_XP' },
+            { label: '🐧 Linux', url: 'REEMPLAZAR_LINK_LINUX_XP' }
+        ],
+        contact: '¿Prefieres correo para la Beta? Escribe a <a href="mailto:miiina1527dev@gmail.com?subject=prueba%20beta">miiina1527dev@gmail.com</a>.'
+    },
+    {
         id: 'kotoba-cat',
         category: 'apps',
-        categoryLabel: 'App · Fase de pruebas',
+        categoryLabel: 'App · Alpha / Pruebas',
         title: 'Kotoba CAT',
         matchFolder: 'kotoba',
-        logline: 'Herramienta de traducción asistida por computadora (CAT) open-source para traducir manga, cómics y libros. Actualmente en fase de pruebas.',
+        logline: 'Herramienta de traducción asistida por computadora (CAT) open-source para traducir manga, cómics y libros con soporte TMX/TBX y vista visual de globos.',
         links: [
-            { label: 'Unirse a pruebas / Descargar', url: 'REEMPLAZAR_LINK_KOTOBA_PRUEBAS', primary: true },
-            { label: 'Repositorio en GitHub', url: 'REEMPLAZAR_LINK_KOTOBA_GITHUB', primary: false }
+            { label: 'Webapp (Netlify) ↗', url: 'REEMPLAZAR_LINK_NETLIFY_KOTOBA', variant: 'primary' },
+            { label: 'Unirse a Alpha (Android)', url: 'REEMPLAZAR_LINK_ALPHA_KOTOBA', variant: 'secondary' },
+            { label: 'Google Play (En Alpha)', url: '#', disabled: true },
+            { label: 'GitHub', url: 'REEMPLAZAR_LINK_KOTOBA_GITHUB', variant: 'ghost' }
+        ],
+        installers: [
+            { label: '🪟 Windows', url: 'REEMPLAZAR_LINK_WIN_KOTOBA' },
+            { label: '🍎 macOS', url: 'REEMPLAZAR_LINK_MAC_KOTOBA' },
+            { label: '🐧 Linux', url: 'REEMPLAZAR_LINK_LINUX_KOTOBA' }
         ],
         contact: '¿Encontraste un bug o tienes sugerencias? Escribe a <a href="mailto:miiina1527dev@gmail.com?subject=Kotoba%20CAT">miiina1527dev@gmail.com</a>.'
     },
@@ -69,11 +95,18 @@ function initTheme() {
 
 function initTabs() {
     const tabs = document.querySelectorAll('.tab');
+    const featured = document.getElementById('featured-app');
+
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
             const filter = tab.dataset.filter;
+
+            if (featured) {
+                featured.classList.toggle('hidden', filter !== 'all');
+            }
+
             document.querySelectorAll('.project-card').forEach(card => {
                 const show = filter === 'all' || card.dataset.category === filter;
                 card.classList.toggle('hidden', !show);
@@ -132,10 +165,21 @@ function createProjectCard(proj, files) {
 
     const linksHtml = Array.isArray(proj.links) && proj.links.length > 0
         ? `<div class="action-row" style="margin-bottom:0;">
-            ${proj.links.map(l => `
-                <a class="btn ${l.primary ? 'btn-secondary' : 'btn-ghost'}" href="${l.url}" target="_blank" rel="noopener">
-                    ${escapeHtml(l.label)}
-                </a>
+            ${proj.links.map(l => {
+                if (l.disabled) {
+                    return `<span class="btn btn-disabled" title="Disponible al salir de fase Alpha/Beta">${escapeHtml(l.label)}</span>`;
+                }
+                const variantClass = l.variant ? `btn-${l.variant}` : (l.primary ? 'btn-secondary' : 'btn-ghost');
+                return `<a class="btn ${variantClass}" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`;
+            }).join('')}
+           </div>`
+        : '';
+
+    const installersHtml = Array.isArray(proj.installers) && proj.installers.length > 0
+        ? `<div class="downloads-row">
+            <span class="downloads-label">Instaladores:</span>
+            ${proj.installers.map(inst => `
+                <a class="btn btn-sm btn-ghost" href="${inst.url}" target="_blank" rel="noopener">${escapeHtml(inst.label)}</a>
             `).join('')}
            </div>`
         : '';
@@ -149,13 +193,14 @@ function createProjectCard(proj, files) {
                 </a>
             `).join('')}
            </div>`
-        : (linksHtml ? '' : `<div class="empty-badge">Archivos públicos próximamente</div>`);
+        : ((linksHtml || installersHtml) ? '' : `<div class="empty-badge">Archivos públicos próximamente</div>`);
 
     card.innerHTML = `
         <span class="card-tag">${escapeHtml(proj.categoryLabel)}</span>
         <h3>${escapeHtml(proj.title)}</h3>
         ${proj.logline ? `<p class="logline">${escapeHtml(proj.logline)}</p>` : ''}
         ${linksHtml}
+        ${installersHtml}
         ${filesHtml}
         ${proj.contact ? `<div class="contact-note">${proj.contact}</div>` : ''}
     `;
