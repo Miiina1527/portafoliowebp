@@ -7,3 +7,9 @@ Estructura:
 - `index.html`, `script.js`, `style.css` — frontend orientado a mostrar archivos públicos
 - `uploads/` — coloca aquí las carpetas y archivos que quieras publicar
 - `server.js` — servidor Express que expone `/api/downloads` y sirve archivos en `/files/*`
+
+Las descargas de XP & Initiative Tracker y Kotoba enlazan a la página de
+GitHub Releases de cada repositorio. Los archivos solo serán visibles después
+de publicar una release con sus correspondientes archivos adjuntos; los
+borradores no son públicos. En Kotoba, el flujo de release crea un borrador
+que debe publicarse manualmente.

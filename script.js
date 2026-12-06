@@ -12,9 +12,7 @@ const PROJECTS = [
             { label: 'Google Play (Pronto)', url: '#', disabled: true }
         ],
         installers: [
-            { label: '🪟 Windows', url: 'REEMPLAZAR_LINK_WIN_XP' },
-            { label: '🍎 macOS', url: 'REEMPLAZAR_LINK_MAC_XP' },
-            { label: '🐧 Linux', url: 'REEMPLAZAR_LINK_LINUX_XP' }
+            { label: 'Ver descargas en GitHub Releases ↗', url: 'https://github.com/Miiina1527/XP_and_Initiative_Tracker/releases' }
         ],
         contact: '¿Prefieres correo para la Beta? Escribe a <a href="mailto:miiina1527dev@gmail.com?subject=prueba%20beta">miiina1527dev@gmail.com</a>.'
     },
@@ -29,12 +27,10 @@ const PROJECTS = [
             { label: 'Webapp (Netlify) ↗', url: 'REEMPLAZAR_LINK_NETLIFY_KOTOBA', variant: 'primary' },
             { label: 'Unirse a Alpha (Android)', url: 'REEMPLAZAR_LINK_ALPHA_KOTOBA', variant: 'secondary' },
             { label: 'Google Play (En Alpha)', url: '#', disabled: true },
-            { label: 'GitHub', url: 'REEMPLAZAR_LINK_KOTOBA_GITHUB', variant: 'ghost' }
+            { label: 'GitHub', url: 'https://github.com/Miiina1527/Kotoba', variant: 'ghost' }
         ],
         installers: [
-            { label: '🪟 Windows', url: 'REEMPLAZAR_LINK_WIN_KOTOBA' },
-            { label: '🍎 macOS', url: 'REEMPLAZAR_LINK_MAC_KOTOBA' },
-            { label: '🐧 Linux', url: 'REEMPLAZAR_LINK_LINUX_KOTOBA' }
+            { label: 'Ver descargas en GitHub Releases ↗', url: 'https://github.com/Miiina1527/Kotoba/releases' }
         ],
         contact: '¿Encontraste un bug o tienes sugerencias? Escribe a <a href="mailto:miiina1527dev@gmail.com?subject=Kotoba%20CAT">miiina1527dev@gmail.com</a>.'
     },
@@ -177,7 +173,7 @@ function createProjectCard(proj, files) {
 
     const installersHtml = Array.isArray(proj.installers) && proj.installers.length > 0
         ? `<div class="downloads-row">
-            <span class="downloads-label">Instaladores:</span>
+            <span class="downloads-label">Descargas:</span>
             ${proj.installers.map(inst => `
                 <a class="btn btn-sm btn-ghost" href="${inst.url}" target="_blank" rel="noopener">${escapeHtml(inst.label)}</a>
             `).join('')}
