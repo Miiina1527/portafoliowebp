@@ -60,17 +60,149 @@ const PROJECTS = [
         matchFolder: 'microblocks',
         logline: 'Mod de Minecraft en desarrollo. Aquí aparecerán las instrucciones de instalación y los enlaces de descarga en cuanto se publiquen.',
         contact: null
+    },
+    {
+        id: 'inuaqutigiit',
+        category: 'otros',
+        categoryLabel: 'Historia · Wattpad',
+        title: 'Inuaqutigiit',
+        logline: 'Lee mi historia en Wattpad. Nuevos capítulos los lunes y viernes: en español a las 2 p. m. y en inglés a las 3 p. m., hora de Ciudad de México.',
+        links: [
+            { label: 'Leer en español ↗', url: 'https://www.wattpad.com/story/420681234-inuaqutigiit-las-que-comparten-alma', variant: 'primary' },
+            { label: 'Leer en inglés ↗', url: 'https://www.wattpad.com/story/420961112-inuaqutigiit-soul-mates', variant: 'secondary' }
+        ]
     }
 ];
+
+const ENGLISH = {
+    title: 'Miiina1527 — Apps, Production & Mods',
+    subtitle: 'App development, audiovisual production portfolios and Minecraft mods.',
+    theme: 'Change theme',
+    featuredBadge: 'FEATURED APP · BETA',
+    featuredDescription: 'An app for managing combat in TTRPGs such as Dungeons & Dragons, Pathfinder (1e and 2e) and Daggerheart, with automatic experience calculation, a bestiary and a GM screen.',
+    languages: '6 languages (ES, EN, FR, DE, JA, IT)',
+    campaigns: 'Up to 4 campaigns',
+    xpCalculation: 'Automatic XP calculation',
+    monsters: 'Monster database',
+    dmScreen: 'DM screen',
+    characterSheets: 'Character sheets (Coming soon)',
+    joinBeta: 'Join Beta (Android)',
+    googlePlaySoon: 'Google Play (Coming soon)',
+    availableAfterBeta: 'Available after the Alpha/Beta phase',
+    downloads: 'Downloads:',
+    githubReleases: 'View downloads on GitHub Releases ↗',
+    betaEmailBefore: 'Prefer to join the Beta by email? Write to',
+    betaEmailAfter: 'with the subject',
+    categories: 'Categories',
+    all: 'All',
+    productionFolders: 'Production portfolios',
+    otherResources: 'Other resources',
+    loading: 'Loading projects...',
+    emptyFiles: 'Public files coming soon',
+    extraTitle: 'Available files',
+    extraLogline: 'Additional resources and downloads.',
+    labels: {
+        'App · Alpha / Pruebas': 'App · Alpha / Testing',
+        'Carpeta de producción': 'Production portfolio',
+        'Mod de Minecraft': 'Minecraft mod',
+        'Historia · Wattpad': 'Story · Wattpad',
+        'Otros recursos': 'Other resources',
+        'Unirse a Beta (Android)': 'Join Beta (Android)',
+        'Google Play (Pronto)': 'Google Play (Coming soon)',
+        'Unirse a Alpha (Android)': 'Join Alpha (Android)',
+        'Google Play (En Alpha)': 'Google Play (In Alpha)',
+        'Ver descargas en GitHub Releases ↗': 'View downloads on GitHub Releases ↗',
+        'Leer en español ↗': 'Read in Spanish ↗',
+        'Leer en inglés ↗': 'Read in English ↗'
+    },
+    projects: {
+        'xp-tracker': {
+            logline: 'A combat manager for TTRPGs (D&D, Pathfinder 1e/2e, Daggerheart) with automatic XP calculation, a bestiary, a GM screen and support for 6 languages.',
+            contact: 'Prefer email for the Beta? Write to <a href="mailto:miiina1527dev@gmail.com?subject=prueba%20beta">miiina1527dev@gmail.com</a>.'
+        },
+        'kotoba-cat': {
+            logline: 'An open-source computer-assisted translation (CAT) tool for translating manga, comics and books, with TMX/TBX support and a visual view of speech bubbles.',
+            contact: 'Found a bug or have suggestions? Write to <a href="mailto:miiina1527dev@gmail.com?subject=Kotoba%20CAT">miiina1527dev@gmail.com</a>.'
+        },
+        'salva-al-mundo': {
+            logline: 'A young Nahua man becomes the vessel of an ancestral power when he discovers the secret of the girl he likes. She gives him stones passed down by the Mexica as the only defense against a race of immortal beings infiltrating humanity, forcing him to save the world before they destroy it.',
+            contact: 'Interested in the production? Request the script and synopsis at <a href="mailto:frisuarez1701@gmail.com">frisuarez1701@gmail.com</a> and include your proposal.'
+        },
+        'azul': {
+            logline: 'A 15-year-old girl navigates the confusing awakening of first love in high school, only to discover that the person she has feelings for is not a boy, but her best friend’s girlfriend. Meanwhile, her single father must let go of the past to allow himself to love again and pursue his professional and personal dreams.',
+            contact: 'Interested in the production? Request the script and synopsis at <a href="mailto:frisuarez1701@gmail.com">frisuarez1701@gmail.com</a> and include your proposal.'
+        },
+        'microblocks': {
+            logline: 'A Minecraft mod in development. Installation instructions and download links will appear here once they are published.'
+        },
+        'inuaqutigiit': {
+            logline: 'Read my story on Wattpad. New chapters every Monday and Friday: in Spanish at 2 p.m. and in English at 3 p.m., Mexico City time.'
+        }
+    }
+};
+
+let language = 'es';
+let projectFiles = null;
+const spanish = {};
 
 document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('year').textContent = new Date().getFullYear();
     initTheme();
     initTabs();
+    initLanguage();
 
-    const files = await loadFiles();
-    renderProjects(files);
+    projectFiles = await loadFiles();
+    renderProjects(projectFiles);
 });
+
+function initLanguage() {
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        spanish[element.dataset.i18n] = element.textContent.trim();
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+        spanish[element.dataset.i18nAriaLabel] = element.getAttribute('aria-label');
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(element => {
+        spanish[element.dataset.i18nTitle] = element.title;
+    });
+    spanish.title = document.title;
+    spanish.emptyFiles = 'Archivos públicos próximamente';
+    spanish.extraTitle = 'Archivos disponibles';
+    spanish.extraLogline = 'Recursos y descargas adicionales.';
+
+    const toggle = document.getElementById('languageToggle');
+    language = localStorage.getItem('language') === 'en' ? 'en' : 'es';
+    updateLanguage();
+    toggle.addEventListener('click', () => {
+        language = language === 'es' ? 'en' : 'es';
+        localStorage.setItem('language', language);
+        updateLanguage();
+    });
+}
+
+function updateLanguage() {
+    const translations = language === 'en' ? ENGLISH : spanish;
+    document.documentElement.lang = language;
+    document.title = translations.title;
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        element.textContent = translations[element.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
+        element.setAttribute('aria-label', translations[element.dataset.i18nAriaLabel]);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(element => {
+        element.title = translations[element.dataset.i18nTitle];
+    });
+    const toggle = document.getElementById('languageToggle');
+    toggle.textContent = language === 'es' ? 'English' : 'Español';
+    toggle.lang = language === 'es' ? 'en' : 'es';
+    toggle.setAttribute('aria-label', language === 'es' ? 'Switch to English' : 'Cambiar a español');
+    if (projectFiles !== null) renderProjects(projectFiles);
+}
+
+function translateLabel(label) {
+    return language === 'en' ? (ENGLISH.labels[label] || label) : label;
+}
 
 function initTheme() {
     const toggle = document.getElementById('themeToggle');
@@ -91,23 +223,21 @@ function initTheme() {
 
 function initTabs() {
     const tabs = document.querySelectorAll('.tab');
-    const featured = document.getElementById('featured-app');
 
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
-            const filter = tab.dataset.filter;
-
-            if (featured) {
-                featured.classList.toggle('hidden', filter !== 'all');
-            }
-
-            document.querySelectorAll('.project-card').forEach(card => {
-                const show = filter === 'all' || card.dataset.category === filter;
-                card.classList.toggle('hidden', !show);
-            });
+            applyFilter();
         });
+    });
+}
+
+function applyFilter() {
+    const filter = document.querySelector('.tab.active').dataset.filter;
+    document.getElementById('featured-app').classList.toggle('hidden', filter !== 'all');
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
     });
 }
 
@@ -133,7 +263,7 @@ function renderProjects(files) {
     PROJECTS.forEach(proj => {
         const projFiles = files.filter(f => {
             const rel = (f.relPath || '').toLowerCase();
-            return rel.includes(proj.matchFolder);
+            return proj.matchFolder && rel.includes(proj.matchFolder);
         });
         projFiles.forEach(f => assignedUrls.add(f.url));
 
@@ -146,15 +276,20 @@ function renderProjects(files) {
         const extraCard = createProjectCard({
             category: 'otros',
             categoryLabel: 'Otros recursos',
-            title: 'Archivos disponibles',
-            logline: 'Recursos y descargas adicionales.',
+            title: language === 'en' ? ENGLISH.extraTitle : spanish.extraTitle,
+            logline: language === 'en' ? ENGLISH.extraLogline : spanish.extraLogline,
             contact: null
         }, extraFiles);
         grid.appendChild(extraCard);
     }
+    applyFilter();
 }
 
 function createProjectCard(proj, files) {
+    const translations = language === 'en' ? ENGLISH : spanish;
+    const translatedProject = language === 'en' ? ENGLISH.projects[proj.id] : null;
+    const logline = translatedProject && translatedProject.logline || proj.logline;
+    const contact = translatedProject && translatedProject.contact || proj.contact;
     const card = document.createElement('article');
     card.className = 'project-card';
     card.dataset.category = proj.category;
@@ -163,19 +298,19 @@ function createProjectCard(proj, files) {
         ? `<div class="action-row" style="margin-bottom:0;">
             ${proj.links.map(l => {
                 if (l.disabled) {
-                    return `<span class="btn btn-disabled" title="Disponible al salir de fase Alpha/Beta">${escapeHtml(l.label)}</span>`;
+                    return `<span class="btn btn-disabled" title="${escapeHtml(translations.availableAfterBeta)}">${escapeHtml(translateLabel(l.label))}</span>`;
                 }
                 const variantClass = l.variant ? `btn-${l.variant}` : (l.primary ? 'btn-secondary' : 'btn-ghost');
-                return `<a class="btn ${variantClass}" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(l.label)}</a>`;
+                return `<a class="btn ${variantClass}" href="${l.url}" target="_blank" rel="noopener">${escapeHtml(translateLabel(l.label))}</a>`;
             }).join('')}
            </div>`
         : '';
 
     const installersHtml = Array.isArray(proj.installers) && proj.installers.length > 0
         ? `<div class="downloads-row">
-            <span class="downloads-label">Descargas:</span>
+            <span class="downloads-label">${escapeHtml(translations.downloads)}</span>
             ${proj.installers.map(inst => `
-                <a class="btn btn-sm btn-ghost" href="${inst.url}" target="_blank" rel="noopener">${escapeHtml(inst.label)}</a>
+                <a class="btn btn-sm btn-ghost" href="${inst.url}" target="_blank" rel="noopener">${escapeHtml(translateLabel(inst.label))}</a>
             `).join('')}
            </div>`
         : '';
@@ -189,16 +324,16 @@ function createProjectCard(proj, files) {
                 </a>
             `).join('')}
            </div>`
-        : ((linksHtml || installersHtml) ? '' : `<div class="empty-badge">Archivos públicos próximamente</div>`);
+        : ((linksHtml || installersHtml) ? '' : `<div class="empty-badge">${escapeHtml(translations.emptyFiles)}</div>`);
 
     card.innerHTML = `
-        <span class="card-tag">${escapeHtml(proj.categoryLabel)}</span>
+        <span class="card-tag">${escapeHtml(translateLabel(proj.categoryLabel))}</span>
         <h3>${escapeHtml(proj.title)}</h3>
-        ${proj.logline ? `<p class="logline">${escapeHtml(proj.logline)}</p>` : ''}
+        ${logline ? `<p class="logline">${escapeHtml(logline)}</p>` : ''}
         ${linksHtml}
         ${installersHtml}
         ${filesHtml}
-        ${proj.contact ? `<div class="contact-note">${proj.contact}</div>` : ''}
+        ${contact ? `<div class="contact-note">${contact}</div>` : ''}
     `;
 
     return card;

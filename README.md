@@ -13,3 +13,7 @@ GitHub Releases de cada repositorio. Los archivos solo serán visibles después
 de publicar una release con sus correspondientes archivos adjuntos; los
 borradores no son públicos. En Kotoba, el flujo de release crea un borrador
 que debe publicarse manualmente.
+
+El portafolio está disponible en español e inglés mediante el selector del
+encabezado; la elección se guarda en el navegador. Los enlaces a las dos
+versiones de la historia en Wattpad aparecen en «Otros recursos».

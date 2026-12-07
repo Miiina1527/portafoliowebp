@@ -14,12 +14,13 @@
         <div class="container header-inner">
             <div class="brand">
                 <h1>MIIINA1527</h1>
-                <p class="subtitle">Desarrollo de apps, carpetas de producción audiovisual y mods de Minecraft.</p>
+                <p class="subtitle" data-i18n="subtitle">Desarrollo de apps, carpetas de producción audiovisual y mods de Minecraft.</p>
             </div>
             <div class="header-actions">
                 <a href="https://github.com/Miiina1527" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
                 <a href="https://buymeacoffee.com/miiina1527" target="_blank" rel="noopener" class="btn btn-coffee">☕ Buy me a coffee</a>
-                <button id="themeToggle" class="btn btn-icon" aria-label="Cambiar tema">🌙</button>
+                <button id="languageToggle" class="btn btn-ghost" lang="en" aria-label="Switch to English">English</button>
+                <button id="themeToggle" class="btn btn-icon" aria-label="Cambiar tema" data-i18n-aria-label="theme">🌙</button>
             </div>
         </div>
     </header>
@@ -27,53 +28,53 @@
     <main class="container">
         <!-- Proyecto Destacado: XP & Initiative Tracker -->
         <section id="featured-app" class="featured-card">
-            <div class="featured-badge">APP DESTACADA · BETA</div>
+            <div class="featured-badge" data-i18n="featuredBadge">APP DESTACADA · BETA</div>
             <div class="featured-grid">
                 <div class="featured-info">
                     <h2>XP &amp; Initiative Tracker</h2>
-                    <p>
+                    <p data-i18n="featuredDescription">
                         App creada para manejar el combate de diversos TTRPGs como Dungeons &amp; Dragons,
                         Pathfinder (1e y 2e) y Daggerheart, con cálculo automático de experiencia, bestiario y pantalla de GM.
                     </p>
                     <ul class="feature-pills">
-                        <li>6 idiomas (ES, EN, FR, DE, JA, IT)</li>
-                        <li>Hasta 4 campañas</li>
-                        <li>Cálculo automático de XP</li>
-                        <li>Base de datos de monstruos</li>
-                        <li>Pantalla de DM</li>
-                        <li class="pill-soon">Hojas de personaje (Próximamente)</li>
+                        <li data-i18n="languages">6 idiomas (ES, EN, FR, DE, JA, IT)</li>
+                        <li data-i18n="campaigns">Hasta 4 campañas</li>
+                        <li data-i18n="xpCalculation">Cálculo automático de XP</li>
+                        <li data-i18n="monsters">Base de datos de monstruos</li>
+                        <li data-i18n="dmScreen">Pantalla de DM</li>
+                        <li class="pill-soon" data-i18n="characterSheets">Hojas de personaje (Próximamente)</li>
                     </ul>
                     <div class="action-row">
                         <a href="REEMPLAZAR_LINK_NETLIFY_XP" target="_blank" rel="noopener" class="btn btn-primary">Webapp (Netlify) ↗</a>
-                        <a href="REEMPLAZAR_LINK_BETA_XP" target="_blank" rel="noopener" class="btn btn-secondary">Unirse a Beta (Android)</a>
-                        <span class="btn btn-disabled" title="Disponible al salir de fase Alpha/Beta">Google Play (Pronto)</span>
+                        <a href="REEMPLAZAR_LINK_BETA_XP" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="joinBeta">Unirse a Beta (Android)</a>
+                        <span class="btn btn-disabled" title="Disponible al salir de fase Alpha/Beta" data-i18n="googlePlaySoon" data-i18n-title="availableAfterBeta">Google Play (Pronto)</span>
                         <a href="https://forms.gle/6XeXp8Wq1QeYeXKp8" target="_blank" rel="noopener" class="btn btn-ghost">Feedback</a>
                     </div>
                     <div class="downloads-row">
-                        <span class="downloads-label">Descargas:</span>
-                        <a href="https://github.com/Miiina1527/XP_and_Initiative_Tracker/releases" target="_blank" rel="noopener" class="btn btn-sm btn-ghost">Ver descargas en GitHub Releases ↗</a>
+                        <span class="downloads-label" data-i18n="downloads">Descargas:</span>
+                        <a href="https://github.com/Miiina1527/XP_and_Initiative_Tracker/releases" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" data-i18n="githubReleases">Ver descargas en GitHub Releases ↗</a>
                     </div>
                     <p class="micro-note">
-                        ¿Prefieres correo para unirte a la Beta? Escribe a
+                        <span data-i18n="betaEmailBefore">¿Prefieres correo para unirte a la Beta? Escribe a</span>
                         <a href="mailto:miiina1527dev@gmail.com?subject=prueba%20beta">miiina1527dev@gmail.com</a>
-                        con el asunto <code>prueba beta</code>.
+                        <span data-i18n="betaEmailAfter">con el asunto</span> <code>prueba beta</code>.
                     </p>
                 </div>
             </div>
         </section>
 
         <!-- Filtros de secciones -->
-        <nav class="tabs" aria-label="Categorías">
-            <button class="tab active" data-filter="all">Todo</button>
+        <nav class="tabs" aria-label="Categorías" data-i18n-aria-label="categories">
+            <button class="tab active" data-filter="all" data-i18n="all">Todo</button>
             <button class="tab" data-filter="apps">Apps</button>
-            <button class="tab" data-filter="carpetas">Carpetas de producción</button>
+            <button class="tab" data-filter="carpetas" data-i18n="productionFolders">Carpetas de producción</button>
             <button class="tab" data-filter="mods">Mods (Minecraft)</button>
-            <button class="tab" data-filter="otros">Otros recursos</button>
+            <button class="tab" data-filter="otros" data-i18n="otherResources">Otros recursos</button>
         </nav>
 
         <!-- Contenido dinámico -->
         <section id="portfolio-grid" class="portfolio-grid">
-            <p class="hint">Cargando proyectos...</p>
+            <p class="hint" data-i18n="loading">Cargando proyectos...</p>
         </section>
     </main>
 

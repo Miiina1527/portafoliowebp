@@ -285,7 +285,7 @@ body {
 /* Grid & Cards */
 .portfolio-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
     gap: 18px;
 }
 
@@ -399,6 +399,7 @@ body {
 
 .footer-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
 }
 
