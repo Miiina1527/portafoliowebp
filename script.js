@@ -25,8 +25,9 @@ const PROJECTS = [
         logline: 'Herramienta de traducción asistida por computadora (CAT) open-source para traducir manga, cómics y libros con soporte TMX/TBX y vista visual de globos.',
         links: [
             { label: 'Webapp (Netlify) ↗', url: 'REEMPLAZAR_LINK_NETLIFY_KOTOBA', variant: 'primary' },
-            { label: 'Unirse a Alpha (Android)', url: 'REEMPLAZAR_LINK_ALPHA_KOTOBA', variant: 'secondary' },
+            { label: 'Unirse a Alpha (Android)', url: 'https://forms.gle/bxWe9y55QVHKTiAM7', variant: 'secondary' },
             { label: 'Google Play (En Alpha)', url: '#', disabled: true },
+            { label: 'Feedback', url: 'https://forms.gle/xYRgJi6DgCHLbZBN7', variant: 'ghost' },
             { label: 'GitHub', url: 'https://github.com/Miiina1527/Kotoba', variant: 'ghost' }
         ],
         installers: [
