@@ -7,7 +7,7 @@ const PROJECTS = [
         matchFolder: 'xp-tracker',
         logline: 'Gestor de combate para TTRPGs (D&D, Pathfinder 1e/2e, Daggerheart) con cálculo automático de XP, bestiario, pantalla de GM y soporte en 6 idiomas.',
         links: [
-            { label: 'Webapp (Netlify) ↗', url: 'REEMPLAZAR_LINK_NETLIFY_XP', variant: 'primary' },
+            { label: 'Webapp ↗', url: 'https://miiina1527.github.io/XP_and_Initiative_Tracker/', variant: 'primary' },
             { label: 'Unirse a Beta (Android)', url: 'REEMPLAZAR_LINK_BETA_XP', variant: 'secondary' },
             { label: 'Google Play (Pronto)', url: '#', disabled: true }
         ],
@@ -24,11 +24,10 @@ const PROJECTS = [
         matchFolder: 'kotoba',
         logline: 'Herramienta de traducción asistida por computadora (CAT) open-source para traducir manga, cómics y libros con soporte TMX/TBX y vista visual de globos.',
         links: [
-            { label: 'Webapp (Netlify) ↗', url: 'REEMPLAZAR_LINK_NETLIFY_KOTOBA', variant: 'primary' },
+            { label: 'Webapp ↗', url: 'https://miiina1527.github.io/Kotoba/app/', variant: 'primary' },
             { label: 'Unirse a Alpha (Android)', url: 'https://forms.gle/bxWe9y55QVHKTiAM7', variant: 'secondary' },
             { label: 'Google Play (En Alpha)', url: '#', disabled: true },
-            { label: 'Feedback', url: 'https://forms.gle/xYRgJi6DgCHLbZBN7', variant: 'ghost' },
-            { label: 'GitHub', url: 'https://github.com/Miiina1527/Kotoba', variant: 'ghost' }
+            { label: 'Feedback', url: 'https://forms.gle/xYRgJi6DgCHLbZBN7', variant: 'ghost' }
         ],
         installers: [
             { label: 'Ver descargas en GitHub Releases ↗', url: 'https://github.com/Miiina1527/Kotoba/releases' }
